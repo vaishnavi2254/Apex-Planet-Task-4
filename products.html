@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products - WoodPecker</title>
+    <style>
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #f8f8f8;
+        }
+
+        .filter-group {
+            margin: 10px;
+        }
+
+        select {
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            width: 240px;
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .product-card h3 {
+            margin: 10px 0 5px;
+        }
+
+        .product-card p {
+            margin: 4px 0;
+        }
+
+        .rating {
+            color: #ff9800;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="filter-bar">
+        <div class="filter-group">
+            <label for="categoryFilter">Category:</label>
+            <select id="categoryFilter" onchange="applyFilters()">
+                <option value="All">All</option>
+                <option value="Sofa">Sofa</option>
+                <option value="Chair">Chair</option>
+                <option value="Table">Table</option>
+                <option value="Wardrobe">Wardrobe</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="priceFilter">Price:</label>
+            <select id="priceFilter" onchange="applyFilters()">
+                <option value="All">All</option>
+                <option value="0-2000">Below ₹2,000</option>
+                <option value="2000-10000">₹2,000 - ₹10,000</option>
+                <option value="10000-50000">Above ₹10,000</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="sortRating">Sort by Rating:</label>
+            <select id="sortRating" onchange="applyFilters()">
+                <option value="none">None</option>
+                <option value="high">High to Low</option>
+                <option value="low">Low to High</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="product-list" id="productList">
+        <h2>Our Products</h2>
+
+        <div class="products-container">
+
+            <div class="product-card">
+                <img src="./Images/Wooden Swing.jpg" alt="Wooden Swing">
+                <h3> Wooden Swing</h3>
+                <p>Rs. 1,850</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="./Images/Wooden Sofa Set.jpg" alt="Wooden Sofa Set">
+                <h3>Wooden Sofa Set</h3>
+                <p>Rs. 32,000</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="./Images/Wooden Chair.jpg" alt="Wooden Chair">
+                <h3>Wooden Chair </h3>
+                <p>Rs. 850</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+            <div class="product-card">
+                <img src="./Images/Classic Coffee Table.jpg" alt="Classic Coffee Table">
+                <h3>Classic Coffee Table</h3>
+                <p>Rs. 5,450</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="./Images/Dining Table.jpg" alt=" Dining Table">
+                <h3>Dining Table</h3>
+                <p>Rs. 18,250</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="./Images/Study Table.jpg  " alt="Study Table ">
+                <h3>Study Table</h3>
+                <p>Rs. 1,550</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+            <div class="product-card">
+                <img src="./Images/Sliding Wardrobe.jpg" alt="Sliding Wardrobe">
+                <h3>Sliding Wardrobe</h3>
+                <p>Rs. 22,000</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="./Images/Wooden Sofa.jpg" alt="Wooden Sofa ">
+                <h3>Wooden Sofa </h3>
+                <p>Rs. 26,000</p>
+                <a href="#" class="buy-btn" onclick="buyProduct()">Buy Now</a>
+            </div>
+    </section>
+
+    <script>
+        const products = [
+            {
+                name: "Wooden Swing",
+                price: 1850,
+                category: "Chair",
+                rating: 4.2,
+                img: "./Images/Wooden Swing.jpg"
+            },
+            {
+                name: "Wooden Sofa Set",
+                price: 32000,
+                category: "Sofa",
+                rating: 4.8,
+                img: "./Images/Wooden Sofa Set.jpg"
+            },
+            {
+                name: "Wooden Chair",
+                price: 850,
+                category: "Chair",
+                rating: 3.9,
+                img: "./Images/Wooden Chair.jpg"
+            },
+            {
+                name: "Classic Coffee Table",
+                price: 5450,
+                category: "Table",
+                rating: 4.5,
+                img: "./Images/Classic Coffee Table.jpg"
+            },
+            {
+                name: "Dining Table",
+                price: 18250,
+                category: "Table",
+                rating: 4.7,
+                img: "./Images/Dining Table.jpg"
+            },
+            {
+                name: "Study Table",
+                price: 1550,
+                category: "Table",
+                rating: 4.1,
+                img: "./Images/Study Table.jpg"
+            },
+            {
+                name: "Sliding Wardrobe",
+                price: 22000,
+                category: "Wardrobe",
+                rating: 4.6,
+                img: "./Images/Sliding Wardrobe.jpg"
+            },
+            {
+                name: "Wooden Sofa",
+                price: 26000,
+                category: "Sofa",
+                rating: 4.4,
+                img: "./Images/Wooden Sofa.jpg"
+            }
+        ];
+
+        function renderProducts(list) {
+            const container = document.getElementById("productList");
+            container.innerHTML = "";
+            list.forEach(p => {
+                container.innerHTML += `
+      <div class="product-card">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price.toLocaleString()}</p>
+        <p class="rating">⭐ ${p.rating}</p>
+      </div>
+    `;
+            });
+        }
+
+        function applyFilters() {
+            const category = document.getElementById("categoryFilter").value;
+            const price = document.getElementById("priceFilter").value;
+            const sort = document.getElementById("sortRating").value;
+
+            let filtered = [...products];
+
+            if (category !== "All") {
+                filtered = filtered.filter(p => p.category === category);
+            }
+
+            // Filter by price
+            if (price !== "All") {
+                const [min, max] = price.split("-").map(Number);
+                filtered = filtered.filter(p => p.price >= min && (max ? p.price <= max : true));
+            }
+
+            // Sort by rating
+            if (sort === "high") {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (sort === "low") {
+                filtered.sort((a, b) => a.rating - b.rating);
+            }
+
+            renderProducts(filtered);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProducts(products);
+        });
+
+    </script>
+</body>
+
+</html>
